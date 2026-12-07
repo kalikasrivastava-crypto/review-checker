@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import ActionPlanView from "./dashboard/ActionPlanView";
 import CompareView from "./dashboard/CompareView";
+import RepliesView from "./dashboard/RepliesView";
 import DownloadReport from "./dashboard/DownloadReport";
 import AppShell, { type View } from "./dashboard/AppShell";
 import OverviewView, { type ActivityItem } from "./dashboard/OverviewView";
@@ -296,6 +297,9 @@ export default function AnalyseApp() {
           onUseOwn={() => leave("Left the sample data")}
           actions={report}
         />
+      )}
+      {view === "replies" && (
+        <RepliesView reviews={parsed ? parsed.reviews : null} isSample={isSample} onGo={goUpload} onSample={loadFullSample} onUseOwn={() => leave("Left the sample data")} />
       )}
     </AppShell>
   );

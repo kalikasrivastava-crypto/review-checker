@@ -2060,3 +2060,66 @@ details.details > summary {
   flex: none;
   margin-top: 2px;
 }
+
+/* Reply drafts */
+.replies-setup {
+  display: grid;
+  gap: 12px;
+}
+.replies-setup__contact,
+.reply-box label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.replies-setup input,
+.reply-box textarea,
+.reply-box select {
+  width: 100%;
+  font: inherit;
+  font-weight: 400;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+.replies-setup input:focus-visible,
+.reply-box textarea:focus-visible,
+.reply-box select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.replies {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.reply-item {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.reply-item__meta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.reply-item__text {
+  margin: 0;
+}
+.reply-box {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.reply-box__warn {
+  margin: 0;
+  color: var(--plausible);
+  font-size: 0.92rem;
+}
