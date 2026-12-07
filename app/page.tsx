@@ -3,7 +3,6 @@ import ContactForm from "@/components/ContactForm";
 import CountUp from "@/components/CountUp";
 import DashboardPreview from "@/components/DashboardPreview";
 import LandingStory from "@/components/LandingStory";
-import ChatWidget from "@/components/ChatWidget";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { IconBars, IconFile, IconPlan, IconQuote, IconShield, IconThemes, IconUpload, IconOverview } from "@/components/UiIcons";
@@ -135,7 +134,6 @@ export default function Landing() {
         </div>
       </main>
       <SiteFooter />
-      <ChatWidget />
     </>
   );
 }
