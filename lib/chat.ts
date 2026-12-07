@@ -12,6 +12,10 @@ export const KNOWLEDGE = `DineTrust gives restaurant owners customer feedback in
 - How it works: upload a CSV (one review per row; only the review text is required, a rating and a date are optional). DineTrust groups feedback into themes: food quality, service speed, cleanliness, pricing and ambience, plus "other". For each theme it shows how many reviews mention it, whether they lean positive, negative or mixed, the concerns mentioned most, and real example reviews. It then suggests the top three areas to look at first, ranked by the number of reviews raising a concern, each with practical next steps to consider.
 - Limits: up to 5,000 reviews per file. By default it uses simple phrase rules, not AI. These read English only and can misread sarcasm or unusual wording.
 - Optional AI analysis: can be switched on. Then the review text (without reviewer names, emails, links or phone numbers) is sent to Google's Gemini. Every result page says which method was used. Every number is still a count worked out by the app.
+- Compare periods: for files with a date on each review, it compares the latest 7, 30 or 90 days with the period before and shows which themes went up, down or stayed steady. With very few concerned reviews it says there are too few to call a change.
+- Reply drafts: a ready-to-edit reply for any review, in English, Hindi or Hinglish, in a warm, professional or short style. They are written in advance, not by AI. Complaints get an apology, praise gets a thank-you.
+- One-page report: a PDF of the top three priorities, themes at a glance and what changed, to print or hand to a manager. It holds counts only, no review text or names.
+- Weekly email (optional): a Monday email with the top three areas from the person's latest upload and one thing to try for each. A confirmation link is sent first and every email has an unsubscribe link. Only the email address and the top-three counts are kept, never the reviews. Because reviews aren't kept, it can't see new reviews unless they upload again.
 - Privacy: no sign-up. The file is read in your browser and is not saved. Ticked progress in the action plan is kept for the current visit only.
 - Sample data: made-up reviews you can explore without uploading anything. It is always labelled as sample data.
 - Honest about limits: results show what customers mention, not why it happens. Treat them as a place to start checking and compare with your own records.
@@ -48,7 +52,7 @@ export const FAQS: Faq[] = [
     id: "privacy",
     keys: ["privacy", "private", "stored", "saved", "safe", "secure", "my data", "data stored", "gdpr"],
     answer:
-      "Your file is read in your browser and isn't saved. There is no sign-up. Only if you switch on the optional AI analysis is the review text, without names, emails, links or phone numbers, sent to Google's Gemini.",
+      "Your file is read in your browser and isn't saved. There is no sign-up. Only if you switch on the optional AI analysis is the review text, without names, emails, links or phone numbers, sent to Google's Gemini. If you ask for the optional weekly email, we keep your email address and your top-three counts (never the reviews) until you unsubscribe.",
   },
   {
     id: "ai",

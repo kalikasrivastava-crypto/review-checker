@@ -27,9 +27,11 @@ interface Props {
   onUseOwn: () => void;
   /** Extra buttons for the page header, such as the report download. */
   actions?: React.ReactNode;
+  /** Extra cards at the bottom, such as the weekly email sign-up. */
+  extra?: React.ReactNode;
 }
 
-export default function OverviewView({ method, saved, analysis, priorities, summary, isSample, activity, onGo, onSample, onUseOwn, actions }: Props) {
+export default function OverviewView({ method, saved, analysis, priorities, summary, isSample, activity, onGo, onSample, onUseOwn, actions, extra }: Props) {
   if (!analysis || !priorities || !summary) {
     return (
       <div className="stack-16">
@@ -190,6 +192,7 @@ export default function OverviewView({ method, saved, analysis, priorities, summ
         </section>
       </div>
 
+      {extra}
       <ActivityCard activity={activity} />
     </div>
   );

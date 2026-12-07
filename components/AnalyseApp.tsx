@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import ActionPlanView from "./dashboard/ActionPlanView";
 import CompareView from "./dashboard/CompareView";
+import WeeklyEmailCard from "./dashboard/WeeklyEmailCard";
 import RepliesView from "./dashboard/RepliesView";
 import DownloadReport from "./dashboard/DownloadReport";
 import AppShell, { type View } from "./dashboard/AppShell";
@@ -276,6 +277,7 @@ export default function AnalyseApp() {
           onSample={loadFullSample}
           onUseOwn={() => leave("Left the sample data")}
           actions={report}
+          extra={analysis && priorities ? <WeeklyEmailCard priorities={priorities} reviewCount={analysis.reviewCount} isSample={isSample} /> : null}
         />
       )}
       {view === "themes" && <ThemesView analysis={analysis} isSample={isSample} method={method}

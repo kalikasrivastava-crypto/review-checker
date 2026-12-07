@@ -47,12 +47,21 @@ export default function About() {
               records before changing anything.
             </p>
 
+            <h2>What else you can do with your results</h2>
+            <ul>
+              <li><strong>Compare periods:</strong> see what changed between the latest period (7, 30 or 90 days) and the one before it, for files that have review dates.</li>
+              <li><strong>Reply drafts:</strong> a ready-to-edit reply for any review, in English, Hindi or Hinglish. They are written in advance, not by AI.</li>
+              <li><strong>One-page report:</strong> download a PDF of the priorities, themes and what changed, to print or hand to a manager.</li>
+              <li><strong>Weekly email:</strong> an optional Monday summary of your top three areas, with one thing to try for each.</li>
+            </ul>
+
             <h2>Honest about its limits</h2>
             <ul>
               <li>By default it uses simple phrase rules, not AI. They read English only and can misread sarcasm or unusual wording. You can switch on optional AI analysis, and each result page says which method was used.</li>
               <li>Every number is a count of reviews from your file, worked out by this app even when the AI is used. Sample data is made up and always labelled.</li>
               <li>Your file is read in your browser and isn&apos;t saved. If you switch on AI analysis, the review text (without reviewer names, emails, links or phone numbers) is sent to Google&apos;s Gemini.</li>
               <li>Progress ticked in the action plan is kept for the current visit only.</li>
+              <li>Only if you ask for the optional weekly summary email do we keep anything: your email address and the counts for your top three areas (no review text, no reviewer names), until you unsubscribe. We send a confirmation link first, and every email has an unsubscribe link. It summarises your latest upload, because DineTrust can&apos;t see new reviews unless you upload them again.</li>
             </ul>
 
             <div className="hero__actions" style={{ marginTop: 32 }}>

@@ -44,6 +44,21 @@ The app is built for Gemini's free plan, which allows only a few AI calls a minu
 - Every check and every reply draft is saved, so the same review is never checked twice. A result is marked out of date, not re-run, when you change your restaurant details.
 - If a model's free quota runs out, the app tries the next one.
 
+## Analyse-page extras
+
+On `/analyse`, after reviews are loaded:
+
+| Feature | What it does | Needs |
+|---|---|---|
+| **Compare periods** | The latest 7, 30 or 90 days against the period before it (counted back from the newest review), per theme: up, down, steady, or too few to call. Uses the share of reviews raising a concern, so periods of different sizes compare fairly. | A date on each review |
+| **Reply drafts** | A ready-to-edit reply for any review in English, Hindi or Hinglish. Written in advance (no AI): apology, ask to get in touch, thank-you, or thank-you plus noted feedback. | Nothing |
+| **One-page report (PDF)** | Priorities, themes at a glance and what changed, built in the browser from counts only. | Nothing |
+| **Weekly summary email** | Opt-in. A Monday email with the top three areas from the person's latest upload and one thing to try for each. Double opt-in, with an unsubscribe link in every email. It can't see new reviews (nothing is kept), so each email asks them to upload again. | See below |
+
+**Setting up the weekly email.** Run `supabase/weekly-emails.sql` once in the Supabase SQL editor. Then set `SUPABASE_SECRET_KEY`, `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `WEEKLY_SECRET`, `CRON_SECRET` and `SITE_URL` (see `.env.example`) in `.env.local` and in Vercel. The schedule is in `vercel.json` (Mondays 03:30 UTC) and calls `/api/weekly/send`, which only accepts Vercel's `CRON_SECRET`. Without `WEEKLY_SECRET` the weekly email is switched off.
+
+Checks that need no network: `node scripts/check-compare.mjs`, `check-review-reply.mjs`, `check-weekly.mjs`, `check-chat.mjs`.
+
 ## Job to be done
 
 > When I receive a suspicious negative Google review, I want to understand whether it may be fake and how to respond, so I can protect my restaurant's reputation without spending hours investigating it.
