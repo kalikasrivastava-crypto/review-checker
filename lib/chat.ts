@@ -77,14 +77,50 @@ export const FAQS: Faq[] = [
   },
   {
     id: "accuracy",
-    keys: ["accurate", "accuracy", "trust", "reliable", "fake review", "fake", "why does it happen", "wrong"],
+    keys: ["accurate", "accuracy", "can i trust", "trustworthy", "reliable", "fake review", "fake", "why does it happen", "wrong"],
     answer:
       "Every number is a count of reviews from your file, nothing is estimated or invented. Results show what customers mention, not why it happens, so treat them as a place to start checking and compare with your own records.",
   },
   {
     id: "contact",
-    keys: ["contact", "talk to", "email", "human", "support", "help me", "reach", "speak to"],
+    keys: ["contact", "talk to", "email you", "email us", "your email", "human", "support", "help me", "reach", "speak to"],
     answer: "Use the contact form on the home page (it's the section called \"Have a concern? Tell us.\"). Share your name, email address and concern. You'll get a confirmation email straight away and a person replies soon after.",
+  },
+  {
+    id: "themes",
+    keys: ["theme", "themes", "categories", "topics", "what do you find", "what do you look for"],
+    answer:
+      "DineTrust groups feedback into five themes: food quality, service speed, cleanliness, pricing and ambience, plus \"other\" for anything that doesn't fit. For each theme you see how many reviews mention it, whether they lean positive, negative or mixed, the concerns raised most, and real example reviews.",
+  },
+  {
+    id: "plan",
+    keys: ["action plan", "priorities", "priority", "what should i fix", "where to start", "where do i start", "what to fix", "next steps"],
+    answer:
+      "The Action plan shows the top three areas where the most reviews raise a concern, each with practical things to check or try. It only suggests where to look first, not why something happens, so compare it with your own records before changing anything.",
+  },
+  {
+    id: "compare",
+    keys: ["compare", "comparison", "last month", "this month", "last week", "what changed", "over time", "trend", "trends", "previous period"],
+    answer:
+      "Compare periods sets the latest 7, 30 or 90 days against the period before and shows which themes went up, down or stayed steady, for example \"Service speed: 28% of reviews raised a concern, down from 36%\". It needs a date on each review, and when there are very few concerned reviews it says there are too few to call a change.",
+  },
+  {
+    id: "reply",
+    keys: ["reply", "replies", "respond", "response", "draft", "answer reviews"],
+    answer:
+      "Reply drafts gives you a ready-to-edit reply for any review, in English, Hindi or Hinglish, in a warm, professional or short style. Complaints get an apology and an invitation to get in touch; praise gets a thank-you. They're written in advance, not by AI, so they're instant, and you should read each one through before posting.",
+  },
+  {
+    id: "report",
+    keys: ["pdf", "report", "download", "print", "manager", "share results"],
+    answer:
+      "Click \"Download one-page report\" on the Overview or Action plan screen to get a PDF with your top three priorities, a themes table and what changed. It holds counts only, with no review text or reviewer names, so you can print it or hand it to your manager.",
+  },
+  {
+    id: "weekly",
+    keys: ["weekly", "every monday", "monday", "newsletter", "email me", "email summary", "summary email", "unsubscribe"],
+    answer:
+      "The optional weekly email is a short Monday summary: the three areas guests raised most in your latest upload, with one thing to try for each. You confirm by link first and can unsubscribe from any email. DineTrust doesn't keep your reviews, so each email asks you to upload the new week's reviews to see what changed.",
   },
 ];
 

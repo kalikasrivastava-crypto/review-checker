@@ -22,6 +22,19 @@ check("empty question", faq("   "), null);
 check("unrelated question goes to the AI", faq("What's the weather like?"), null);
 check("every FAQ id is unique and has an answer", [new Set(FAQS.map((f) => f.id)).size === FAQS.length, FAQS.every((f) => f.answer.length > 20)], [true, true]);
 
+// The demo script (docs/chatbot-demo-script.md): each question must get its own ready answer, with no AI call.
+const demo = [
+  ["What is DineTrust?", "what"], ["How does it work?", "how"], ["What file do I upload?", "csv"], ["Is my data private?", "privacy"], ["Is it AI?", "ai"],
+  ["Does it work in Hindi?", "language"], ["Is it free?", "price"], ["Is there sample data I can try?", "sample"], ["Can I trust the results?", "accuracy"],
+  ["How do I contact you?", "contact"], ["What themes do you find?", "themes"], ["What should I fix first?", "plan"],
+  ["Can I compare this month with last month?", "compare"], ["Can it write replies to reviews?", "reply"],
+  ["Can I download a report for my manager?", "report"], ["Can I get a weekly email?", "weekly"], ["How do I unsubscribe from the weekly email?", "weekly"],
+];
+for (const [q, id] of demo) check(`demo question: ${q}`, faq(q), id);
+check("the word DineTrust alone doesn't trigger the 'trust' answer", faq("What is DineTrust?"), "what");
+check("'weekly email' is not mistaken for the contact answer", faq("Can I get a weekly email?"), "weekly");
+check("an off-script question goes to the AI", faq("Do you integrate with Zomato?"), null);
+
 const ok = checkChat({ messages: [{ role: "bot", text: "Hi" }, { role: "user", text: "  hello \n there " }] });
 check("valid chat is tidied", ok, { ok: true, turns: [{ role: "bot", text: "Hi" }, { role: "user", text: "hello there" }] });
 check("no messages", checkChat({}).ok, false);
