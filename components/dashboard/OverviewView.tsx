@@ -25,9 +25,13 @@ interface Props {
   onGo: (view: "upload" | "themes" | "plan") => void;
   onSample: () => void;
   onUseOwn: () => void;
+  /** Extra buttons for the page header, such as the report download. */
+  actions?: React.ReactNode;
+  /** Extra cards at the bottom, such as the weekly email sign-up. */
+  extra?: React.ReactNode;
 }
 
-export default function OverviewView({ method, saved, analysis, priorities, summary, isSample, activity, onGo, onSample, onUseOwn }: Props) {
+export default function OverviewView({ method, saved, analysis, priorities, summary, isSample, activity, onGo, onSample, onUseOwn, actions, extra }: Props) {
   if (!analysis || !priorities || !summary) {
     return (
       <div className="stack-16">
@@ -65,6 +69,7 @@ export default function OverviewView({ method, saved, analysis, priorities, summ
         </div>
         <div className="page-head__actions">
           {isSample ? <span className="badge badge--sample">Sample data</span> : <span className="badge badge--accent">Your reviews</span>}
+          {actions}
         </div>
       </header>
 
@@ -187,6 +192,7 @@ export default function OverviewView({ method, saved, analysis, priorities, summ
         </section>
       </div>
 
+      {extra}
       <ActivityCard activity={activity} />
     </div>
   );

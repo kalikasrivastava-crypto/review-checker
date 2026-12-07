@@ -3,6 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import ActionPlanView from "./dashboard/ActionPlanView";
+import CompareView from "./dashboard/CompareView";
+import WeeklyEmailCard from "./dashboard/WeeklyEmailCard";
+import RepliesView from "./dashboard/RepliesView";
+import DownloadReport from "./dashboard/DownloadReport";
 import AppShell, { type View } from "./dashboard/AppShell";
 import OverviewView, { type ActivityItem } from "./dashboard/OverviewView";
 import ThemesView from "./dashboard/ThemesView";
@@ -226,6 +230,10 @@ export default function AnalyseApp() {
   }, [view]);
 
   const isSample = source?.kind === "sample";
+  const report =
+    analysis && priorities && parsed && source ? (
+      <DownloadReport analysis={analysis} priorities={priorities} reviews={parsed.reviews} sourceName={source.name} isSample={isSample} method={method} />
+    ) : null;
   const goUpload = () => setView("upload");
   const loadFullSample = () => void onSample("full");
 
@@ -268,10 +276,15 @@ export default function AnalyseApp() {
           onGo={setView}
           onSample={loadFullSample}
           onUseOwn={() => leave("Left the sample data")}
+          actions={report}
+          extra={analysis && priorities ? <WeeklyEmailCard priorities={priorities} reviewCount={analysis.reviewCount} isSample={isSample} /> : null}
         />
       )}
       {view === "themes" && <ThemesView analysis={analysis} isSample={isSample} method={method}
           saved={saved} onGo={goUpload} onSample={loadFullSample} onUseOwn={() => leave("Left the sample data")} />}
+      {view === "compare" && (
+        <CompareView reviews={parsed ? parsed.reviews : null} isSample={isSample} onGo={goUpload} onSample={loadFullSample} onUseOwn={() => leave("Left the sample data")} />
+      )}
       {view === "plan" && (
         <ActionPlanView
           analysis={analysis}
@@ -284,7 +297,11 @@ export default function AnalyseApp() {
           onGo={goUpload}
           onSample={loadFullSample}
           onUseOwn={() => leave("Left the sample data")}
+          actions={report}
         />
+      )}
+      {view === "replies" && (
+        <RepliesView reviews={parsed ? parsed.reviews : null} isSample={isSample} onGo={goUpload} onSample={loadFullSample} onUseOwn={() => leave("Left the sample data")} />
       )}
     </AppShell>
   );
