@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ChatWidget from "@/components/ChatWidget";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 
@@ -67,6 +68,7 @@ export default function About() {
         </div>
       </main>
       <SiteFooter />
+      <ChatWidget />
     </>
   );
 }
