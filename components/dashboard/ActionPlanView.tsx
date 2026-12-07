@@ -20,9 +20,11 @@ interface Props {
   onGo: (view: "upload") => void;
   onSample: () => void;
   onUseOwn: () => void;
+  /** Extra buttons for the page header, such as the report download. */
+  actions?: React.ReactNode;
 }
 
-export default function ActionPlanView({ method, saved, analysis, priorities, isSample, ticks, onToggle, onGo, onSample, onUseOwn }: Props) {
+export default function ActionPlanView({ method, saved, analysis, priorities, isSample, ticks, onToggle, onGo, onSample, onUseOwn, actions }: Props) {
   if (!analysis || !priorities) {
     return (
       <div className="stack-16">
@@ -47,7 +49,10 @@ export default function ActionPlanView({ method, saved, analysis, priorities, is
             use them as a place to start checking.
           </p>
         </div>
-        <div className="page-head__actions">{isSample && <span className="badge badge--sample">Sample data</span>}</div>
+        <div className="page-head__actions">
+          {isSample && <span className="badge badge--sample">Sample data</span>}
+          {actions}
+        </div>
       </header>
 
       {isSample && <SampleBar count={analysis.reviewCount} onUseOwn={onUseOwn} />}

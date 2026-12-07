@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import ActionPlanView from "./dashboard/ActionPlanView";
 import CompareView from "./dashboard/CompareView";
+import DownloadReport from "./dashboard/DownloadReport";
 import AppShell, { type View } from "./dashboard/AppShell";
 import OverviewView, { type ActivityItem } from "./dashboard/OverviewView";
 import ThemesView from "./dashboard/ThemesView";
@@ -227,6 +228,10 @@ export default function AnalyseApp() {
   }, [view]);
 
   const isSample = source?.kind === "sample";
+  const report =
+    analysis && priorities && parsed && source ? (
+      <DownloadReport analysis={analysis} priorities={priorities} reviews={parsed.reviews} sourceName={source.name} isSample={isSample} method={method} />
+    ) : null;
   const goUpload = () => setView("upload");
   const loadFullSample = () => void onSample("full");
 
@@ -269,6 +274,7 @@ export default function AnalyseApp() {
           onGo={setView}
           onSample={loadFullSample}
           onUseOwn={() => leave("Left the sample data")}
+          actions={report}
         />
       )}
       {view === "themes" && <ThemesView analysis={analysis} isSample={isSample} method={method}
@@ -288,6 +294,7 @@ export default function AnalyseApp() {
           onGo={goUpload}
           onSample={loadFullSample}
           onUseOwn={() => leave("Left the sample data")}
+          actions={report}
         />
       )}
     </AppShell>
