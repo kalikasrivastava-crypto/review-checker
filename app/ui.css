@@ -2032,3 +2032,31 @@ details.details > summary {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
+
+/* Compare periods */
+.compare-periods {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.compare-periods__big {
+  margin: 4px 0;
+  font-family: var(--font-serif-stack);
+  font-size: 1.8rem;
+}
+.changes {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.changes__row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.changes__row .badge {
+  flex: none;
+  margin-top: 2px;
+}

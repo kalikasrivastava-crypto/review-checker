@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Logo from "../Logo";
-import { IconOverview, IconPlan, IconThemes, IconUpload } from "../UiIcons";
+import { IconBars, IconOverview, IconPlan, IconThemes, IconUpload } from "../UiIcons";
 
-export type View = "upload" | "overview" | "themes" | "plan";
+export type View = "upload" | "overview" | "themes" | "compare" | "plan";
 
 export interface SourceInfo {
   kind: "sample" | "upload";
@@ -24,6 +24,7 @@ function Nav({ view, onNavigate, themeCount, planCount }: Pick<Props, "view" | "
     { id: "upload", label: "Upload reviews", icon: <IconUpload />, count: null },
     { id: "overview", label: "Overview", icon: <IconOverview />, count: null },
     { id: "themes", label: "Themes", icon: <IconThemes />, count: themeCount },
+    { id: "compare", label: "Compare periods", icon: <IconBars />, count: null },
     { id: "plan", label: "Action plan", icon: <IconPlan />, count: planCount },
   ];
   return (

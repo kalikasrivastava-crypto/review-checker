@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import ActionPlanView from "./dashboard/ActionPlanView";
+import CompareView from "./dashboard/CompareView";
 import AppShell, { type View } from "./dashboard/AppShell";
 import OverviewView, { type ActivityItem } from "./dashboard/OverviewView";
 import ThemesView from "./dashboard/ThemesView";
@@ -272,6 +273,9 @@ export default function AnalyseApp() {
       )}
       {view === "themes" && <ThemesView analysis={analysis} isSample={isSample} method={method}
           saved={saved} onGo={goUpload} onSample={loadFullSample} onUseOwn={() => leave("Left the sample data")} />}
+      {view === "compare" && (
+        <CompareView reviews={parsed ? parsed.reviews : null} isSample={isSample} onGo={goUpload} onSample={loadFullSample} onUseOwn={() => leave("Left the sample data")} />
+      )}
       {view === "plan" && (
         <ActionPlanView
           analysis={analysis}
