@@ -1917,3 +1917,20 @@ details.details > summary {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
+
+/* Chat bubble, bottom right of every page */
+.chat { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; font-family: var(--font-sans-stack); }
+.chat__fab { border: 0; border-radius: 999px; padding: 12px 20px; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 600; cursor: pointer; box-shadow: var(--shadow-md); }
+.chat__fab:hover { background: var(--accent-strong); }
+.chat__panel { width: min(360px, calc(100vw - 32px)); height: min(480px, calc(100vh - 100px)); display: flex; flex-direction: column; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-md); overflow: hidden; }
+.chat__head { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: var(--accent); color: var(--accent-ink); }
+.chat__close { border: 0; background: transparent; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
+.chat__log { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: var(--bg); }
+.chat__msg { margin: 0; padding: 8px 12px; border-radius: var(--radius); max-width: 85%; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.45; }
+.chat__msg--bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); }
+.chat__msg--user { align-self: flex-end; background: var(--accent-soft); }
+.chat__msg--wait { color: var(--muted); }
+.chat__form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); background: var(--surface); }
+.chat__form input { flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); }
+.chat__form button { border: 0; border-radius: 8px; padding: 8px 14px; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 600; cursor: pointer; }
+.chat__form button:disabled { opacity: 0.5; cursor: not-allowed; }

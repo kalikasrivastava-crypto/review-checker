@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Geist, Noto_Sans_Devanagari } from "next/font/google";
 import "./globals.css";
 import "./ui.css";
+import ChatWidget from "@/components/ChatWidget";
 
 const fraunces = Fraunces({
   variable: "--font-serif",
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${fraunces.variable} ${geist.variable} ${devanagari.variable}`}>
       <body>
         {children}
+        <ChatWidget />
       </body>
     </html>
   );
