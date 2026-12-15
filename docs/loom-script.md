@@ -54,3 +54,16 @@ Close: "Next step is the evaluation set, so every fix is measured, not guessed."
 - Loom link: set sharing to **Anyone with the link can view**.
 - Repo: https://github.com/kalikasrivastava-crypto/review-checker (public; scanned: no keys in files or history; `.env.example` is blank).
 - Live site: your Vercel URL (check it opens in a private window).
+
+## Silent video to talk over: `demo-video/dinetrust-narration.mp4` (5:57)
+Play it in the background and read the matching part of the script. A small tag in the top-right corner shows which part you are in.
+
+| Video time | Part | What is on screen |
+|---|---|---|
+| 0:00 – 1:40 | 1 Walkthrough | home page, chatbot, About page, upload page |
+| 1:40 – 3:15 | 2 Live test | the CSV, file check (32 reviews read), Overview, Themes, Compare, Action plan, Reply draft |
+| 3:15 – 4:15 | 3 What the AI does | chatbot "Do you use AI?" and "How accurate is it?", About page |
+| 4:15 – 5:15 | 4 Two faults | one card per fault: the review, what the tool said, what is true, why, fix |
+| 5:15 – 5:57 | Close | the tool's own "1 review matched no theme" note, next step |
+
+Times are close, not exact. If a part runs long, pause the video. The video shows the keyword rules (no Gemini key was available).
